@@ -1,7 +1,6 @@
 package com.daytrack.backend.repository;
 
 import com.daytrack.backend.entity.Category;
-
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
@@ -16,4 +15,10 @@ public interface CategoryRepository extends JpaRepository<Category, Long> {
     Optional<Category> findByIdAndUserId(Long id, Long userId);
 
     boolean existsByNameIgnoreCaseAndUserId(String name, Long userId);
+
+    boolean existsByNameIgnoreCaseAndUserIdAndIdNot(
+            String name,
+            Long userId,
+            Long id
+    );
 }
