@@ -1,11 +1,13 @@
-
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Activity, Lock, Mail } from "lucide-react";
 import authService from "../services/authService";
 
 export default function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const successMessage = location.state?.message as string | undefined;
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -40,6 +42,10 @@ export default function Login() {
 
         <h2>Welcome back</h2>
         <p className="muted">Sign in to continue to your dashboard.</p>
+
+        {successMessage && (
+          <p className="form-success">{successMessage}</p>
+        )}
 
         <form className="login-form" onSubmit={handleSubmit}>
           <label htmlFor="email">Email Address</label>
@@ -80,6 +86,10 @@ export default function Login() {
             {loading ? "Signing in..." : "Sign In"}
           </button>
         </form>
+
+        <p className="auth-switch">
+          Don't have an account? <Link to="/register">Create an account</Link>
+        </p>
       </div>
     </div>
   );

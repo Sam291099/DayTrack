@@ -84,8 +84,19 @@ export default function TimeTracking() {
 }, []);
 
     useEffect(() => {
+  let cancelled = false;
+
+  const initialLoad = Promise.resolve().then(() => {
+    if (!cancelled) {
       void loadData();
-    }, [loadData]);
+    }
+  });
+
+  return () => {
+    cancelled = true;
+    void initialLoad;
+  };
+}, [loadData]);
 
   async function performAction(
     activityId: number,
