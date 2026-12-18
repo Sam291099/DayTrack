@@ -1,4 +1,3 @@
-
 import api from "./api";
 
 interface LoginRequest {
@@ -12,6 +11,21 @@ interface LoginResponse {
   expiresIn: number;
 }
 
+interface RegisterRequest {
+  name: string;
+  email: string;
+  password: string;
+}
+
+interface OtpRequest {
+  email: string;
+  otp: string;
+}
+
+interface AuthMessageResponse {
+  message: string;
+}
+
 const authService = {
   async login(credentials: LoginRequest) {
     const response = await api.post<LoginResponse>(
@@ -20,6 +34,33 @@ const authService = {
     );
 
     localStorage.setItem("accessToken", response.data.accessToken);
+
+    return response.data;
+  },
+
+  async register(details: RegisterRequest) {
+    const response = await api.post<AuthMessageResponse>(
+      "/auth/register",
+      details
+    );
+
+    return response.data;
+  },
+
+  async verifyOtp(details: OtpRequest) {
+    const response = await api.post<AuthMessageResponse>(
+      "/auth/verify-otp",
+      details
+    );
+
+    return response.data;
+  },
+
+  async resendOtp(email: string) {
+    const response = await api.post<AuthMessageResponse>(
+      "/auth/resend-otp",
+      { email }
+    );
 
     return response.data;
   },
